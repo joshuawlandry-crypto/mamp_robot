@@ -1,0 +1,7 @@
+pygame>=2.5,<3
+sparkfun-qwiic-scmd>=0.9
+sparkfun-qwiic-dual-encoder-reader>=0.0.2
+sparkfun-qwiic-icm20948>=0.0.1
+luma.oled>=3.13
+smbus2>=0.4
+Pillow>=10

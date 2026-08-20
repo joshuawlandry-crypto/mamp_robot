@@ -1,0 +1,16 @@
+[Unit]
+Description=mAMP 1/10 Scale Robot Controller
+After=multi-user.target bluetooth.target
+Wants=bluetooth.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/mamp_robot
+ExecStart=/home/pi/mamp_robot/.venv/bin/python /home/pi/mamp_robot/main.py
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGINT
+
+[Install]
+WantedBy=multi-user.target

@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 sudo apt update
-sudo apt install -y python3-venv python3-dev python3-pygame i2c-tools libopenblas-dev
+sudo apt install -y python3-venv python3-dev python3-pygame python3-gpiozero i2c-tools libopenblas-dev
 python3 -m venv --system-site-packages .venv
 .venv/bin/pip install --upgrade pip
 .venv/bin/pip install -r requirements.txt

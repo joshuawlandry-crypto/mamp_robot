@@ -25,8 +25,33 @@ current-limited motor supply.
 - Circle: start/stop route recording
 - Cross: replay latest route
 - D-pad up/down: adjust replay speed in 5% steps
+- Square: toggle the white LED
 - Tank: left-stick Y / right-stick Y
 - Arcade: L2 reverse, R2 forward, left-stick X steering
+
+## Status LEDs
+
+The pins use BCM numbering and are configured in `config.json`:
+
+- Green: GPIO 27 (physical pin 13)
+- Amber: GPIO 17 (physical pin 11)
+- White: GPIO 24 (physical pin 18)
+
+Use a series resistor with every LED (typically 220–330 ohms). Each LED connects
+from its GPIO through the resistor to the LED anode; connect the cathode to ground.
+
+LED behavior:
+
+- Tank mode: green flashes at 1 Hz
+- Arcade mode: green and amber alternate every 0.5 seconds
+- Controller disconnected: amber flashes at 1 Hz
+- E-stop, software fault, or stall: amber flashes rapidly at 4 Hz
+- Recording: white flashes at 2 Hz
+- Route replay: white stays on
+- Manual mode: Square toggles the white LED
+
+`led_control.py` is deliberately non-blocking. It uses the main robot loop and
+`time.monotonic()` instead of threads, sleeps, or overlapping blink functions.
 
 Route replay uses fixed speed plus the recorded steering profile. The recorded IMU
 heading supplies an adjustable proportional correction. All sensor/control values

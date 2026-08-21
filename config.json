@@ -10,8 +10,8 @@
   "replay_speed": 0.25,
   "replay_speed_step": 0.05,
   "ramp_per_second": 1.5,
-  "wheel_diameter_m": 0.0694,
-  "track_width_m": 0.18553,
+  "wheel_diameter_m": 0.065,
+  "track_width_m": 0.150,
   "encoder_counts_per_wheel_rev": 960,
   "left_motor_index": 1,
   "right_motor_index": 0,
@@ -25,6 +25,12 @@
   "mag_offset": [0.0, 0.0, 0.0],
   "oled_address": 60,
   "ups_ina219_address": 67,
+  "led_pins": {
+    "green": 27,
+    "amber": 17,
+    "white": 24
+  },
+  "led_active_high": true,
   "route_file": "data/latest_route.json",
   "diagnostic_log": "data/diagnostics.csv"
 }

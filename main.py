@@ -14,6 +14,8 @@ from pathlib import Path
 
 import pygame
 
+from led_control import StatusLEDs
+
 try:
     import qwiic_dual_encoder_reader
     import qwiic_icm20948
@@ -168,6 +170,10 @@ class Robot:
         self.log_path = ROOT / self.cfg["diagnostic_log"]
         self.route_path.parent.mkdir(parents=True, exist_ok=True)
         self.hw = Hardware(self.cfg)
+        self.leds = StatusLEDs(
+            self.cfg["led_pins"],
+            active_high=self.cfg.get("led_active_high", True),
+        )
         self.mode = "MANUAL"
         self.drive_mode = "TANK"
         self.recording = False
@@ -176,6 +182,7 @@ class Robot:
         self.left_out = self.right_out = 0.0
         self.stall_started = None
         self.previous_buttons = []
+        self.white_led_latched = False
         self.controller = None
         self.running = True
         pygame.init()
@@ -304,6 +311,8 @@ class Robot:
                             self.route, self.record_start = [], start
                         else:
                             self.save_route()
+                    if self.edge(2):  # Square toggles white work/status LED
+                        self.white_led_latched = not self.white_led_latched
                     if self.edge(0) and not self.recording:  # Cross replay
                         self.start_replay()
                     if self.controller.get_numhats():
@@ -337,11 +346,20 @@ class Robot:
             self.hw.display([f"{self.mode} {self.drive_mode}", f"BAT {battery_pct:.0f}% {battery_v:.2f}V" if battery_v else "BAT --",
                              f"HDG {heading:.1f}" if heading is not None else "HDG --", f"STR {steering:+.2f}",
                              f"SPD {self.replay_speed:.0%} {route_text}", "PAD OK" if connected else "PAD LOST"])
+            self.leds.update(
+                mode=self.mode,
+                drive_mode=self.drive_mode,
+                connected=connected,
+                recording=self.recording,
+                white_latched=self.white_led_latched,
+                now=start,
+            )
             time.sleep(max(0.0, period - (time.monotonic() - start)))
 
     def close(self):
         self.running = False
         self.hw.stop()
+        self.leds.close()
         try:
             self.log_file.close()
         except Exception:

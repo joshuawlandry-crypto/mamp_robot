@@ -33,9 +33,9 @@ current-limited motor supply.
 
 The pins use BCM numbering and are configured in `config.json`:
 
-- Green: GPIO 27 (physical pin 13)
-- Amber: GPIO 17 (physical pin 11)
-- White: GPIO 24 (physical pin 18)
+- Green: GPIO 23 (physical pin 16)
+- Amber: GPIO 24 (physical pin 18)
+- White: GPIO 25 (physical pin 22)
 
 Use a series resistor with every LED (typically 220–330 ohms). Each LED connects
 from its GPIO through the resistor to the LED anode; connect the cathode to ground.

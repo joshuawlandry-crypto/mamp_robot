@@ -26,9 +26,9 @@
   "oled_address": 60,
   "ups_ina219_address": 67,
   "led_pins": {
-    "green": 27,
-    "amber": 17,
-    "white": 24
+    "green": 23,
+    "amber": 24,
+    "white": 25
   },
   "led_active_high": true,
   "route_file": "data/latest_route.json",

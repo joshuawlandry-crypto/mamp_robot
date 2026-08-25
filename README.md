@@ -79,5 +79,5 @@ Run interactively with `.venv/bin/python main.py`.
 5. Confirm UPS I2C address (default `0x43`) and OLED address (`0x3C`).
 6. Replace the current power/driver arrangement and add a physical emergency stop.
 
-The 65 mm wheel diameter, 150 mm track width, and 960 counts/revolution are initial
+The 69 mm wheel diameter, 185 mm track width, and 960 counts/revolution are initial
 values and should be measured/calibrated on the actual robot.
